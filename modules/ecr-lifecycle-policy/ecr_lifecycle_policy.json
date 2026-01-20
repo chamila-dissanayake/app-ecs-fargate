@@ -1,0 +1,44 @@
+{
+    "rules": [
+      {
+        "rulePriority": 1,
+        "description": "keep in-use images",
+        "selection": {
+          "tagStatus": "tagged",
+          "tagPrefixList": [
+            "latest"
+          ],
+          "countType": "imageCountMoreThan",
+          "countNumber": 9999
+        },
+        "action": {
+          "type": "expire"
+        }
+      },
+      {
+        "rulePriority": 2,
+        "description": "Expire untagged images older than 10 days",
+        "selection": {
+          "tagStatus": "untagged",
+          "countType": "sinceImagePushed",
+          "countUnit": "days",
+          "countNumber": 10
+        },
+        "action": {
+          "type": "expire"
+        }
+      },
+      {
+        "rulePriority": 3,
+        "description": "Keep last 3 images",
+        "selection": {
+          "tagStatus": "any",
+          "countType": "imageCountMoreThan",
+          "countNumber": 3
+        },
+        "action": {
+          "type": "expire"
+        }
+      }
+    ]
+  }

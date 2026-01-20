@@ -1,0 +1,17 @@
+package_update: true
+package_upgrade: true
+packages:
+  - amazon-ssm-agent
+runcmd:
+  - ["mkdir", "-m", "0755", "-p", "/var/log/journal"]
+  - ["chown", "root:root", "/var/log/journal"]
+  - which systemctl >/dev/null && systemctl restart systemd-journald.service amazon-ssm-agent.service
+# set timezone to Toronto
+#   - timedatectl set-timezone America/Toronto
+# apply yum updates
+  - yum update -y
+# enable kernel live patching, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/al2-live-patching.html
+  - yum install -y yum-plugin-kernel-livepatch
+  - yum kernel-livepatch enable -y
+  - yum update kpatch-runtime
+  - amazon-linux-extras enable livepatch
